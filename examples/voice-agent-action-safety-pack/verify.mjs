@@ -1,6 +1,6 @@
 // Exercise the committed image through the real local MCP server, then export,
 // verify, cite, and tamper-check the receipt with the CLI.
-// Usage: node examples/voice-agent-action-safety-engineering-readiness-pack/verify.mjs
+// Usage: node examples/voice-agent-action-safety-pack/verify.mjs
 import assert from 'node:assert/strict';
 import { spawn, spawnSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
