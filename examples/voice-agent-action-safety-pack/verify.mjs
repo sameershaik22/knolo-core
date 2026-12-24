@@ -246,6 +246,30 @@ try {
     /receipt bundle pack byte digest mismatch/i,
     'tampered pack digest must fail the integrity check'
   );
+
+  // Commit only the redacted portable bundle and machine-readable verification
+  // outputs. The raw MCP audit envelope and per-run temporary files stay private.
+  writeFileSync(path.join(verifyDir, 'search.receipt.json'), readFileSync(bundleOut));
+  writeFileSync(
+    path.join(verifyDir, 'search.verify.json'),
+    `${JSON.stringify(verifyReport, null, 2)}\\n`
+  );
+  writeFileSync(
+    path.join(verifyDir, 'search.cite.json'),
+    `${JSON.stringify(citeReport, null, 2)}\\n`
+  );
+  writeFileSync(
+    path.join(verifyDir, 'search.verify-tampered.json'),
+    `${JSON.stringify(
+      {
+        ok: false,
+        exitCode: tampered.status,
+        error: (tampered.stderr || '').trim(),
+      },
+      null,
+      2
+    )}\\n`
+  );
   writeFileSync(
     path.join(tmp, 'search.verify-tampered.json'),
     `${JSON.stringify(
