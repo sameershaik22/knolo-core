@@ -1,5 +1,5 @@
-// Rebuild the EU AI Act Engineering Readiness Pack and export the pinned V5 image.
-// Usage: node examples/voice-agent-action-safety-engineering-readiness-pack/build.mjs
+// Rebuild the Voice Agent Turn-Taking & Action Safety Pack and export the pinned V5 image.
+// Usage: node examples/voice-agent-action-safety-pack/build.mjs
 import { spawnSync } from 'node:child_process';
 import { rmSync } from 'node:fs';
 import { copyFileSync, mkdirSync, mkdtempSync, writeFileSync } from 'node:fs';
@@ -88,10 +88,5 @@ readme = readme.replaceAll('PIN_SHA256_PLACEHOLDER', pins.scopes.skills.sha256);
 readme = readme.replaceAll('PIN_STATE_ROOT_PLACEHOLDER', pins.scopes.skills.stateRoot);
 writeFileSync(readmePath, readme);
 
-const pins = JSON.parse(readFileSync(path.join(exportDir, 'pins.json'), 'utf8'));
-const readmePath = path.join(here, 'README.md');
-let readme = readFileSync(readmePath, 'utf8');
-readme = readme.replaceAll('PIN_SHA256_PLACEHOLDER', pins.scopes.skills.sha256);
-readme = readme.replaceAll('PIN_STATE_ROOT_PLACEHOLDER', pins.scopes.skills.stateRoot);
-writeFileSync(readmePath, readme);
+
 console.log(`\nExported: ${path.join(exportDir, 'skills.v5')}`);
