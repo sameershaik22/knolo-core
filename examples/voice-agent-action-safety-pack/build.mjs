@@ -84,8 +84,8 @@ writeFileSync(reportPath, `${JSON.stringify(report, null, 2)}\n`);
 const pins = JSON.parse(readFileSync(path.join(exportDir, 'pins.json'), 'utf8'));
 const readmePath = path.join(here, 'README.md');
 let readme = readFileSync(readmePath, 'utf8');
-readme = readme.replaceAll('PIN_SHA256_PLACEHOLDER', pins.scopes.skills.sha256);
-readme = readme.replaceAll('PIN_STATE_ROOT_PLACEHOLDER', pins.scopes.skills.stateRoot);
+readme = readme.replace(/(SHA-256: `)(?:[a-f0-9]{64}|PIN_SHA256_PLACEHOLDER)(`)/, `$1${pins.scopes.skills.sha256}$2`);
+readme = readme.replace(/(stateRoot: `)(?:sha256-[a-f0-9]{64}|PIN_STATE_ROOT_PLACEHOLDER)(`)/, `$1${pins.scopes.skills.stateRoot}$2`);
 writeFileSync(readmePath, readme);
 
 
