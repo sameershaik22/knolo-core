@@ -252,11 +252,11 @@ try {
   writeFileSync(path.join(verifyDir, 'search.receipt.json'), readFileSync(bundleOut));
   writeFileSync(
     path.join(verifyDir, 'search.verify.json'),
-    `${JSON.stringify(verifyReport, null, 2)}\\n`
+    `${JSON.stringify(verifyReport, null, 2)}\n`
   );
   writeFileSync(
     path.join(verifyDir, 'search.cite.json'),
-    `${JSON.stringify(citeReport, null, 2)}\\n`
+    `${JSON.stringify(citeReport, null, 2)}\n`
   );
   writeFileSync(
     path.join(verifyDir, 'search.verify-tampered.json'),
@@ -268,7 +268,7 @@ try {
       },
       null,
       2
-    )}\\n`
+    )}\n`
   );
   writeFileSync(
     path.join(tmp, 'search.verify-tampered.json'),
@@ -297,7 +297,7 @@ try {
         verifyOk: verifyReport.ok,
         tamperedRejected: tampered.status !== 0,
         tamperFailure: tampered.stderr.trim(),
-        generatedArtifacts: 'temporary directory only',
+        generatedArtifacts: 'redacted receipt and verification reports committed under verification/',
       },
       null,
       2
